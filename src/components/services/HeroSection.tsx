@@ -19,10 +19,10 @@ export function HeroSection({ title, tagline, photoSrc }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden h-[640px] flex items-center justify-center">
       {/* Per-tjänst foto – driver långsamt nedåt vid scroll */}
-      <Parallax speed={-60} className="absolute inset-0 scale-110">
-        <PhotoBackground src={photoSrc} overlay="none" priority alt={title} />
+      <Parallax speed={-40} className="absolute inset-0 scale-105">
+        <PhotoBackground src={photoSrc} overlay="none" objectPosition="center 30%" priority alt={title} />
       </Parallax>
-      <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/25 to-forest-deep/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/55 via-forest-deep/20 to-forest-deep/70" />
 
       {/* Dekorativa djup-lager – rör sig i olika takt för 3D-känsla utan WebGL */}
       <Parallax

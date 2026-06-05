@@ -93,6 +93,7 @@ export function PinnedShowcase() {
               width={1080}
               height={1350}
               sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={90}
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent" />

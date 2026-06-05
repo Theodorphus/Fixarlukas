@@ -87,7 +87,8 @@ export function MemorialPage({ service }: { service: ServiceData }) {
                       alt="Ren, vårdad gravsten med tydlig inskription"
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                      quality={90}
+                      className="object-cover object-center opacity-90 transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-memorial-ink/75 via-memorial-ink/20 to-transparent" />
                   </>

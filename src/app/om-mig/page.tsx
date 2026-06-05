@@ -54,8 +54,8 @@ export default function OmMig() {
       <Breadcrumbs items={[{ label: 'Startsida', href: '/' }, { label: 'Om mig' }]} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden text-cream py-28 px-4 sm:px-6 lg:px-8">
-        <PhotoBackground src="/images/home/ambient.png" overlay="strong" priority alt="" />
+      <section className="relative overflow-hidden text-cream min-h-[480px] flex items-center py-28 px-4 sm:px-6 lg:px-8">
+        <PhotoBackground src="/images/home/hero.png" overlay="medium" objectPosition="center 35%" priority alt="" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
             <MaskText>Hej, jag heter Lukas</MaskText>

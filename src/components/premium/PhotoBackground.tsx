@@ -17,9 +17,13 @@ interface PhotoBackgroundProps {
   variant?: MeshVariant
   /**
    * Mörk overlay-styrka för läsbar text ovanpå.
-   * 'strong' för hero med mycket text, 'soft' för dekor.
+   * 'strong' = mycket text, 'medium' = balans, 'soft' = dekor.
+   * Overlayn är mörkast i topp/botten och lättast i mitten så själva
+   * bilden syns skarpt medan texten förblir läsbar.
    */
-  overlay?: 'strong' | 'soft' | 'none'
+  overlay?: 'strong' | 'medium' | 'soft' | 'none'
+  /** object-position på bilden, t.ex. 'center', 'top', '50% 30%'. */
+  objectPosition?: string
   /** Ladda direkt (above-the-fold hero). */
   priority?: boolean
   className?: string
@@ -27,8 +31,10 @@ interface PhotoBackgroundProps {
 
 const OVERLAY: Record<NonNullable<PhotoBackgroundProps['overlay']>, string> = {
   strong:
-    'bg-gradient-to-b from-forest-deep/70 via-forest-deep/45 to-forest-deep/75',
-  soft: 'bg-gradient-to-t from-forest-deep/70 via-transparent to-transparent',
+    'bg-gradient-to-b from-forest-deep/65 via-forest-deep/25 to-forest-deep/70',
+  medium:
+    'bg-gradient-to-b from-forest-deep/55 via-forest-deep/15 to-forest-deep/60',
+  soft: 'bg-gradient-to-t from-forest-deep/60 via-transparent to-transparent',
   none: '',
 }
 
@@ -42,6 +48,7 @@ export function PhotoBackground({
   alt = '',
   variant = 'forest',
   overlay = 'strong',
+  objectPosition = 'center',
   priority = false,
   className = '',
 }: PhotoBackgroundProps) {
@@ -54,8 +61,10 @@ export function PhotoBackground({
         alt={alt}
         fill
         sizes="100vw"
+        quality={90}
         priority={priority}
         className="object-cover"
+        style={{ objectPosition }}
       />
       {overlay !== 'none' && (
         <div className={`absolute inset-0 ${OVERLAY[overlay]}`} />
