@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($src = \"c:\\\\Users\\\\Theo\\\\projects\\\\Karla\"; $dst = \"c:\\\\Users\\\\Theo\\\\projects\\\\Fixarlukas\"; $exclude = @\\('node_modules','.next','.git','.claude'\\); Get-ChildItem -Path $src -Force | Where-Object { $exclude -notcontains $_.Name } | ForEach-Object { Copy-Item -Path $_.FullName -Destination \\(Join-Path $dst $_.Name\\) -Recurse -Force }; Write-Output \"Copied. Top-level contents:\"; Get-ChildItem -Path $dst -Force | Select-Object -ExpandProperty Name)",
+      "Bash(node -e \"console.log\\(process.version\\)\")",
+      "Bash(node -e \"try{require.resolve\\('sharp'\\);console.log\\('sharp ok'\\)}catch\\(e\\){console.log\\('no sharp'\\)}\")",
+      "Bash(node gen-placeholders.mjs)",
+      "Bash(rm -f \"src/app/Favicon2.png\" \"src/app/Favicon_Karla.png\")",
+      "Bash(node -e ' *)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/gravstensrengoring)",
+      "Bash(curl -s \"http://localhost:3000/kontakt?upplagg=abonnemang\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -X POST http://localhost:3000/api/rabattkod -H \"Content-Type: application/json\" -d '{\"email\":\"notanemail\"}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -X POST http://localhost:3000/api/quote -H \"Content-Type: application/json\" -d '{\"tjanst\":\"x\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/quote -H \"Content-Type: application/json\" -d '{\"tjanst\":\"fonsterputs\",\"upplagg\":\"abonnemang\",\"postnummer\":\"840 60\",\"ort\":\"Bräcke\",\"tid\":\"flexibel\",\"fornamn\":\"Test\",\"telefon\":\"0701234567\",\"email\":\"test@test.se\",\"gdpr\":true}')",
+      "Bash(curl -s http://localhost:3000/fonsterputs)",
+      "Bash(break)",
+      "Bash(node gen-og.mjs)",
+      "Bash(rm -f public/images/home/resultat_*.jpg public/images/home/finale_home.jpg public/images/home/hero_home.jpg)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/tradgardsarbete)",
+      "Bash(npx tsc *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(gh api *)",
+      "Bash(grep -Ei '\\\\.\\(js|jsx|css\\)$')",
+      "Bash(npm install *)",
+      "Bash(node -p \"require\\('./node_modules/lenis/package.json'\\).version\")",
+      "Bash(curl -s -o /dev/null -w \"tradgardsarbete: %{http_code}\\\\n\" http://localhost:3000/tradgardsarbete)",
+      "Bash(curl -s -o /dev/null -w \"home: %{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s -o /dev/null -w \"fonsterputs: %{http_code}\\\\n\" http://localhost:3000/fonsterputs)",
+      "Bash(curl -s -o /dev/null -w \"gravsten: %{http_code}\\\\n\" http://localhost:3000/gravstensrengoring)",
+      "Bash(curl -s -o /dev/null -w \"kontakt: %{http_code}\\\\n\" http://localhost:3000/kontakt)",
+      "Bash(curl -s -o /dev/null -w \"page: %{http_code}\\\\n\" http://localhost:3000/tradgardsarbete)",
+      "Bash(curl -s -o /dev/null -w \"raw image: %{http_code}\\\\n\" \"http://localhost:3000/images/services/tradgard-showcase.png\")",
+      "Bash(curl -s -o /dev/null -w \"optimized webp: %{http_code} | type: %{content_type} | size: %{size_download} bytes\\\\n\" \"http://localhost:3000/_next/image?url=%2Fimages%2Fservices%2Ftradgard-showcase.png&w=1080&q=75\")"
+    ]
+  }
+}
